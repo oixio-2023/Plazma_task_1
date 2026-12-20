@@ -39,6 +39,25 @@ After running `npm run build`, you'll have a `dist` folder containing your built
 
 4. **Docker**: If you're using Docker, you can create an image that serves the contents of the `dist` folder using nginx or a similar web server container.
 
+5. **SSH upload**: To upload via SSH, you can use tools like:
+   - `scp` command: `scp -r dist/ user@server:/path/to/destination`
+   - `rsync`: `rsync -avz dist/ user@server:/path/to/destination`
+   - File transfer clients like WinSCP (Windows), Cyberduck (Mac), or FileZilla
+
+## SSH Deployment Example
+
+To upload your built application using SSH, you can use one of these commands:
+
+```bash
+# Using scp (secure copy)
+scp -r dist/* user@your-server-ip:/var/www/html/
+
+# Using rsync (recommended for incremental updates)
+rsync -avz dist/ user@your-server-ip:/var/www/html/
+```
+
+Replace `user@your-server-ip` with your actual SSH credentials and `/var/www/html/` with the appropriate destination path on your server.
+
 ### `npm run eject`
 
 **Note: this is a one-way operation. Once you `eject`, you can't go back!**
