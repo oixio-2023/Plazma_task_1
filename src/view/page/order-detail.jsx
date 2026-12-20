@@ -148,8 +148,7 @@ const mockOrderData = {
       "shippingEta": null,
       "status": "pending"
     }
-  ],
-  "processingNote": "Девять позиций подобраны, одна ожидает подбора. Статусы и их представление покупателю продумайте самостоятельно."
+  ], 
 }
 
 function OrderDetailPage() {
@@ -206,16 +205,60 @@ function OrderDetailPage() {
     }
   }
 
+  // Function to check if order has pending items
+  const hasPendingItems = () => {
+    return orderData.items.some(item => item.status === 'pending');
+  }
+
+  const noHasMatchedItems = () => {
+    return orderData.items.some(item => item.status !== 'matched');
+  }
+
+  // Function to get order status based on items
+  const getOrderStatus = () => {
+    if (hasPendingItems() || noHasMatchedItems()) {
+      return 'processing';
+    }
+    return 'completed';
+  }
+
+  // Function to get order status text
+  const getOrderStatusText = (status) => {
+    switch (status) {
+      case 'processing': return 'В обработке'
+      case 'completed': return 'Завершено'
+      default: return 'Неизвестно'
+    }
+  }
+
+  // Function to get order status reason
+  const getOrderStatusReason = () => {
+    if (hasPendingItems() || noHasMatchedItems()) {
+      return 'Ожидаем завершения подбора товара.';
+    }
+    return '';
+  }
+
+  // Function to get amount warning text
+  const getAmountWarningText = () => {
+    if (hasPendingItems() || noHasMatchedItems()) {
+      return 'Итоговая сумма может измениться, так как не все товары подобраны';
+    }
+    return '';
+  }
+
   return (
     <div className='order-detail-page'>
       <h1>Страница заказа: {orderData.number}</h1>
       
       <div className='status-info'>
-        <h3>Статус обработки:</h3>
-        <span className={`status-badge ${getStatusClass('completed')}`}>
-          {getStatusText('completed')}
+        <h3>Статус заказа:</h3>
+        <span className={`status-badge ${getStatusClass(getOrderStatus())}`}>
+          {getOrderStatusText(getOrderStatus())}
         </span>
-        <p className='processing-note'>{orderData.processingNote}</p>
+        {getOrderStatusReason() && (
+          <p className='status-reason'>Причина: {getOrderStatusReason()}</p>
+        )}
       </div>
 
       <div className='items-section-decktop'>
@@ -223,7 +266,7 @@ function OrderDetailPage() {
         {orderData.items.map(item => (
 
 
-          <div  className={`items-block ${item.status === 'pending' ? 'pending-item' : ''}`} >
+          <div  className={`items-block ${getStatusClass(item.status)}`} >
             
             <div className={`status-badge ${getStatusClass(item.status)}`}>
               {getStatusText(item.status)}
@@ -239,13 +282,51 @@ function OrderDetailPage() {
             </div>
             
             <div className='delivery'>Доставка: {item.shippingEta || '-'} </div>
+            <div className='status-buttons'>
+              <button className='status-btn' onClick={() => {
+                // Update item status to pending
+                const updatedItems = orderData.items.map(i => 
+                  i.id === item.id ? {...i, status: 'pending'} : i
+                );
+                setOrderData({...orderData, items: updatedItems});
+              }}>
+                Ожидает подбора
+              </button>
+              <button className='status-btn' onClick={() => {
+                // Update item status to matched
+                const updatedItems = orderData.items.map(i => 
+                  i.id === item.id ? {...i, status: 'matched'} : i
+                );
+                setOrderData({...orderData, items: updatedItems});
+              }}>
+                Подобран
+              </button>
+              <button className='status-btn' onClick={() => {
+                // Update item status to processing
+                const updatedItems = orderData.items.map(i => 
+                  i.id === item.id ? {...i, status: 'processing'} : i
+                );
+                setOrderData({...orderData, items: updatedItems});
+              }}>
+                В обработке
+              </button>
+            </div>
           </div>
+
+
           ))}
       </div>
       
       <div className='total'>
         <h3>Итог: {totalRubles.toLocaleString()} ₽</h3>
-        <p className='total-note'>Сумма может измениться в зависимости от подбора товаров</p>
+        {getAmountWarningText() && (
+          <div>
+            <p className='total-note'>Сумма может измениться в зависимости от подбора товаров</p>
+            <p className='amount-warning'>
+              <strong>Внимание:</strong> {getAmountWarningText()}
+            </p>
+          </div>
+        )}
       </div>
 
       <div className='invoice-section'>
@@ -253,7 +334,7 @@ function OrderDetailPage() {
         <div className='actions'>
           <button className='download-btn' onClick={() => {
             // In a real app, this would trigger download of the PDF file
-            window.open(orderData.invoice.url, '_blank')
+            window.location.href = orderData.invoice.url;
           }}>
             Скачать счёт (PDF)
           </button>
