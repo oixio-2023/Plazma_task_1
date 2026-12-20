@@ -212,8 +212,8 @@ function OrderDetailPage() {
       
       <div className='status-info'>
         <h3>Статус обработки:</h3>
-        <span className={`status-badge ${getStatusClass('matched')}`}>
-          {getStatusText('matched')}
+        <span className={`status-badge ${getStatusClass('completed')}`}>
+          {getStatusText('completed')}
         </span>
         <p className='processing-note'>{orderData.processingNote}</p>
       </div>
@@ -233,12 +233,12 @@ function OrderDetailPage() {
               <div className='client-name'>{item.clientName}</div>
             </div>
             <div className='adve'>
-              <div className='count'>{item.quantity} {item.unit}</div>
               <div className='price'>{item.unitPriceKopecks ? (item.unitPriceKopecks / 100).toLocaleString() : '-'} ₽</div>
+              <div className='count'>{item.quantity} {item.unit}</div>
               <div className='sum'>{item.lineTotalKopecks ? (item.lineTotalKopecks / 100).toLocaleString() : '-'} ₽</div>
             </div>
             
-            <div className='delivery'> {item.shippingEta || '-'} </div>
+            <div className='delivery'>Доставка: {item.shippingEta || '-'} </div>
           </div>
           ))}
       </div>

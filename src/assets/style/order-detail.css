@@ -2,17 +2,232 @@
 
 /* Внутри | http://localhost:3000/orders/853933 */
 
+.order-detail-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.order-detail-page h1 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.status-info {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.status-info h3 {
+  margin-top: 0;
+  color: #3498db;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-right: 10px;
+  text-transform: uppercase;
+  font-size: 0.85em;
+  transition: all 0.3s ease;
+}
+
+.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.status-matched {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-processing {
+  background-color: #cce5ff;
+  color: #004085;
+  border: 1px solid #b8daff;
+}
+
+.status-completed {
+  background-color: #e2e3e5;
+  color: #383d41;
+  border: 1px solid #d6d8db;
+}
+
+.processing-note {
+  margin-top: 10px;
+  font-style: italic;
+  color: #6c757d;
+}
+
+.items-section-decktop {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
 .items-block {
-  margin: 10px 0px 10px 0px;
-  width: 360px;
+  background-color: white;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.items-block:hover {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.items-block.pending-item {
+  border-left: 4px solid #ffc107;
+  background-color: #fff8e1;
+}
+
+.items-block.pending-item:hover {
+  border-left: 4px solid #e0a800;
+}
+
+.product-name {
+  margin-bottom: 15px;
+}
+
+.supplier-name {
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 5px;
+  font-size: 1.1em;
+}
+
+.client-name {
+  color: #6c757d;
+  font-size: 0.95em;
 }
 
 .adve {
   width: 100%;
-    display: flex;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  padding: 10px 0;
+  border-top: 1px solid #f1f3f5;
+  border-bottom: 1px solid #f1f3f5;
 }
 
-.adve > div{
+.adve > div {
   width: 33%;
+  text-align: center;
+  font-weight: 500;
+}
+
+.adve > div:first-child {
+  color: #2c3e50;
+}
+
+.adve > div:nth-child(2) {
+  color: #3498db;
+}
+
+.adve > div:last-child {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.delivery {
+  color: #7f8c8d;
+  font-size: 0.9em;
+  padding: 10px 0;
+  border-top: 1px dashed #e9ecef;
+}
+
+.total {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.total h3 {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 1.5em;
+}
+
+.total-note {
+  color: #6c757d;
+  font-size: 0.9em;
+  margin-top: 10px;
+}
+
+.invoice-section {
+  background-color: white;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.invoice-section h2 {
+  margin-top: 0;
+  color: #3498db;
+}
+
+.download-btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.download-btn:hover {
+  background-color: #2980b9;
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+.customer-info {
+  background-color: white;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.customer-info h3 {
+  margin-top: 0;
+  color: #3498db;
+}
+
+.customer-info p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.customer-info strong {
+  color: #2c3e50;
 }
 
