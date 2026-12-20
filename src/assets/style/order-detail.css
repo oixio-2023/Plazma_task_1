@@ -32,7 +32,7 @@
 
 .status-badge {
   display: inline-block;
-  padding: 6px 12px;
+  padding: 6px 0;
   border-radius: 20px;
   font-weight: bold;
   margin-right: 10px;
@@ -42,33 +42,39 @@
 }
 
 .status-pending {
-  background-color: #fff3cd;
   color: #856404;
-  border: 1px solid #ffeaa7;
 }
 
 .status-matched {
-  background-color: #d4edda;
   color: #155724;
-  border: 1px solid #c3e6cb;
 }
 
 .status-processing {
-  background-color: #cce5ff;
   color: #004085;
-  border: 1px solid #b8daff;
 }
 
 .status-completed {
-  background-color: #e2e3e5;
   color: #383d41;
-  border: 1px solid #d6d8db;
 }
 
 .processing-note {
   margin-top: 10px;
   font-style: italic;
   color: #6c757d;
+}
+
+.status-reason {
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  padding: 12px;
+  margin-top: 15px;
+  color: #856404;
+  font-weight: 500;
+}
+
+.status-reason strong {
+  color: #856404;
 }
 
 .items-section-decktop {
@@ -93,12 +99,16 @@
   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
 
-.items-block.pending-item {
+.items-block.status-pending {
   border-left: 4px solid #ffc107;
   background-color: #fff8e1;
 }
 
-.items-block.pending-item:hover {
+.items-block.status-matched {
+  border-left: 4px solid #155724;
+}
+
+.items-block.status-pending:hover {
   border-left: 4px solid #e0a800;
 }
 
@@ -174,6 +184,20 @@
   color: #6c757d;
   font-size: 0.9em;
   margin-top: 10px;
+}
+
+.amount-warning {
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  padding: 12px;
+  margin-top: 15px;
+  color: #856404;
+  font-weight: 500;
+}
+
+.amount-warning strong {
+  color: #856404;
 }
 
 .invoice-section {
