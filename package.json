@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node -e \"const fs = require('fs'); const path = require('path'); if (fs.existsSync('src/assets/doc')) { fs.cpSync('src/assets/doc', 'dist/doc', { recursive: true }); console.log('Copied doc folder to dist'); }\"",
     "preview": "vite preview"
   },
   "dependencies": {

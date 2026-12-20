@@ -23,7 +23,7 @@ const mockOrderData = {
   "invoice": {
     "number": "DEMO-853933",
     "filename": "invoice-demo.pdf",
-    "url": "/materials/invoice-demo.pdf",
+    "url": "/doc/invoice-demo.pdf",
     "isTraining": true,
     "note": "Учебный счёт. Не для реальных платежей."
   },

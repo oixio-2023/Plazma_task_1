@@ -27,7 +27,17 @@ It correctly bundles React in production mode and optimizes the build for the be
 The build is minified and the filenames include the hashes.\
 Your app is ready to be deployed!
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Deployment
+
+After running `npm run build`, you'll have a `dist` folder containing your built application. To deploy this to a server, you have several options:
+
+1. **Static file hosting**: Upload the contents of the `dist` folder to any static file hosting service (e.g., GitHub Pages, Netlify, Vercel, AWS S3, etc.)
+
+2. **Web server**: If you have access to a web server, you can upload the contents of the `dist` folder to your web server's document root directory. Make sure your server is configured to serve the index.html file for all routes (for SPA routing).
+
+3. **Node.js server**: You can also run your built application with a simple Node.js server using Express or similar framework, serving the static files from the `dist` folder.
+
+4. **Docker**: If you're using Docker, you can create an image that serves the contents of the `dist` folder using nginx or a similar web server container.
 
 ### `npm run eject`
 
