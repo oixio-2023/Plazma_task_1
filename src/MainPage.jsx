@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
+import { useData } from './DataContext'
 
 function MainPage() {
+  const { products, suppliers } = useData()
   const [orderData, setOrderData] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -8,6 +10,22 @@ function MainPage() {
   useEffect(() => {
     // Simulate API call
     setTimeout(() => {
+      // Generate order items based on products data
+      const generatedItems = products.map((product, index) => {
+        const supplier = suppliers.find(s => s.id === product.supplierId)
+        return {
+          id: index + 1,
+          productName: product.name,
+          supplier: supplier ? supplier.name : 'Не указан',
+          quantity: 1, // Default quantity
+          unit: product.unit,
+          price: product.price,
+          sum: product.price,
+          deliveryDate: '2026-12-25', // Default delivery date
+          originalPrice: product.price
+        }
+      })
+
       setOrderData({
         orderNumber: 'ЗАК-001234',
         customer: {
@@ -16,19 +34,8 @@ function MainPage() {
           kpp: '772501001'
         },
         status: 'В обработке',
-        items: [
-          { id: 1, productName: 'Монитор LED 24"', supplier: 'TechStore', quantity: 2, unit: 'шт', price: 8500, sum: 17000, deliveryDate: '2026-12-25', originalPrice: 8500 },
-          { id: 2, productName: 'Клавиатура механическая', supplier: 'TechStore', quantity: 1, unit: 'шт', price: 3200, sum: 3200, deliveryDate: '2026-12-25', originalPrice: 3200 },
-          { id: 3, productName: 'Мышь беспроводная', supplier: 'TechStore', quantity: 3, unit: 'шт', price: 1200, sum: 3600, deliveryDate: '2026-12-25', originalPrice: 1200 },
-          { id: 4, productName: 'Флеш-накопитель 64 ГБ', supplier: 'TechStore', quantity: 5, unit: 'шт', price: 800, sum: 4000, deliveryDate: '2026-12-25', originalPrice: 800 },
-          { id: 5, productName: 'Портативный SSD 256 ГБ', supplier: 'TechStore', quantity: 2, unit: 'шт', price: 3800, sum: 7600, deliveryDate: '2026-12-25', originalPrice: 3800 },
-          { id: 6, productName: 'USB-хаб 7 портов', supplier: 'TechStore', quantity: 1, unit: 'шт', price: 1500, sum: 1500, deliveryDate: '2026-12-25', originalPrice: 1500 },
-          { id: 7, productName: 'Кабель HDMI 2м', supplier: 'TechStore', quantity: 4, unit: 'шт', price: 350, sum: 1400, deliveryDate: '2026-12-25', originalPrice: 350 },
-          { id: 8, productName: 'Зарядное устройство 20В', supplier: 'TechStore', quantity: 2, unit: 'шт', price: 1800, sum: 3600, deliveryDate: '2026-12-25', originalPrice: 1800 },
-          { id: 9, productName: 'Колонки Bluetooth', supplier: 'TechStore', quantity: 1, unit: 'шт', price: 2800, sum: 2800, deliveryDate: '2026-12-25', originalPrice: 2800 },
-          { id: 10, productName: 'Ожидает подбора', supplier: '', quantity: 1, unit: 'шт', price: 0, sum: 0, deliveryDate: '', originalPrice: 0 }
-        ],
-        total: 43500,
+        items: generatedItems,
+        total: generatedItems.reduce((sum, item) => sum + item.sum, 0),
         statusHistory: [
           { status: 'Новая заявка', date: '2026-12-20', description: 'Заявка принята' },
           { status: 'В обработке', date: '2026-12-20', description: 'Подбор товаров начат' },
@@ -37,7 +44,7 @@ function MainPage() {
       })
       setLoading(false)
     }, 500)
-  }, [])
+  }, [products, suppliers])
 
   if (loading) {
     return <div className="loading">Загрузка данных...</div>
@@ -80,7 +87,7 @@ function MainPage() {
             {orderData.items.map(item => (
               <tr key={item.id}>
                 <td>{item.productName}</td>
-                <td>{item.supplier || 'Ожидает подбора'}</td>
+                <td>{item.supplier}</td>
                 <td>{item.quantity} {item.unit}</td>
                 <td>{item.originalPrice.toLocaleString()} ₽</td>
                 <td>{item.price.toLocaleString()} ₽</td>
