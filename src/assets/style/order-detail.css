@@ -1,0 +1,18 @@
+
+
+/* Внутри | http://localhost:3000/orders/853933 */
+
+.items-block {
+  margin: 10px 0px 10px 0px;
+  width: 360px;
+}
+
+.adve {
+  width: 100%;
+    display: flex;
+}
+
+.adve > div{
+  width: 33%;
+}
+
