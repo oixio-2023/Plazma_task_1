@@ -7,6 +7,7 @@ function Layout() {
       <nav className="navigation">
         <ul>
           <li><Link to="/">Главная</Link></li>
+          <li><Link to="/orders">Заказы</Link></li>
           <li><Link to="/settings">Настройки</Link></li>
         </ul>
       </nav>

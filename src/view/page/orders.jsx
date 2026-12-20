@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import { useData } from './DataContext'
+import { useData } from '../../store/DataContext'
 
-function MainPage() {
+function OrdersPage() {
   const { products, suppliers } = useData()
   const [orderData, setOrderData] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -51,7 +51,7 @@ function MainPage() {
   }
 
   return (
-    <div className="main-page">
+    <div className="order-page">
       <h1>Кабинет покупателя</h1>
       
       <div className="order-info">
@@ -121,4 +121,4 @@ function MainPage() {
   )
 }
 
-export default MainPage
+export default OrdersPage

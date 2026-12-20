@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useData } from './DataContext'
+import { useData } from './../../store/DataContext'
 
 function SettingsPage() {
   const { products, suppliers, addProduct, addSupplier, updateProduct, updateSupplier, deleteProduct, deleteSupplier } = useData()

@@ -1,8 +1,8 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { DataProvider } from './DataContext'
-import './index.css'
+import { DataProvider } from './store/DataContext.jsx'
+import './assets/style/index.css'
 import App from './App.jsx'
 
 const root = ReactDOM.createRoot(document.getElementById('root'))
